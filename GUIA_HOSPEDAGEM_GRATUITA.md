@@ -121,11 +121,19 @@ Este guia apresenta as **melhores opções gratuitas** para hospedar seu projeto
    - Selecione o repositório `tasklist`
    - Clique em **"Begin setup"**
 
-3. **Configure o Build**
-   - **Framework preset:** None (ou Static)
-   - **Build command:** (deixe vazio)
-   - **Build output directory:** `/` (raiz)
+3. **Configure o Build** ⚠️ **IMPORTANTE!**
+   - **Framework preset:** None (ou Static HTML)
+   - **Build command:** (deixe COMPLETAMENTE VAZIO - não coloque nada!)
+   - **Build output directory:** `/` (raiz) ou deixe vazio
+   - **Root directory:** (deixe vazio ou `/`)
+   - ⚠️ **NÃO configure "Deploy command"** - deixe vazio!
    - Clique em **"Save and Deploy"**
+   
+   **Se ainda der erro:**
+   - Vá em **Settings** > **Builds & deployments**
+   - Clique em **"Edit configuration"**
+   - Remova QUALQUER comando de build
+   - Salve e faça um novo deploy
 
 4. **Aguarde o deploy**
    - O Cloudflare vai fazer o deploy automaticamente
@@ -314,6 +322,25 @@ Antes de publicar:
 ---
 
 ## 🆘 Solução de Problemas
+
+### ❌ Erro: "Missing entry-point to Worker script"
+
+**Problema:** Cloudflare está tentando usar Wrangler (Workers) em vez de Pages estático.
+
+**Solução:**
+1. No painel do Cloudflare Pages, vá em **Settings** > **Builds & deployments**
+2. Clique em **"Edit configuration"**
+3. **Remova COMPLETAMENTE** o campo "Build command" (deixe vazio)
+4. **Remova COMPLETAMENTE** o campo "Deploy command" (deixe vazio)
+5. **Framework preset:** Selecione "None" ou "Static HTML"
+6. **Build output directory:** Deixe vazio ou coloque `/`
+7. Salve e faça um novo deploy
+
+**Alternativa - Deploy Manual:**
+1. No dashboard do Cloudflare Pages
+2. Clique em **"Upload assets"** (em vez de conectar Git)
+3. Faça upload de um ZIP com todos os arquivos
+4. Isso funciona imediatamente sem configuração de build
 
 ### Site não carrega
 - Verifique se o deploy foi concluído
