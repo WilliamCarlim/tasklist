@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="theme-toggle-container">
+        <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+            <span class="theme-icon">🌙</span>
+        </button>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>📋 Lista de Tarefas Setor de TI</h1>
+            <p class="subtitle">Agenda de Tarefas do Setor de TI</p>
+        </header>
+
+        <div class="task-input-section">
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="Digite uma nova tarefa..." 
+                    maxlength="200"
+                >
+                <button id="addTaskBtn" class="btn-add">
+                    <span>+</span> Adicionar
+                </button>
+            </div>
+            
+            <div class="schedule-section" id="scheduleSection">
+                <div class="schedule-checkbox-row">
+                    <label for="scheduleEnabled" class="schedule-checkbox-label">
+                        <input 
+                            type="checkbox" 
+                            id="scheduleEnabled"
+                        >
+                        📅 Agendar data e horário
+                    </label>
+                </div>
+                <div class="schedule-fields" id="scheduleFields" style="display: none;">
+                    <div class="schedule-row">
+                        <div class="schedule-field">
+                            <label for="taskDate">📅 Data</label>
+                            <input 
+                                type="date" 
+                                id="taskDate" 
+                                min=""
+                            >
+                        </div>
+                        <div class="schedule-field">
+                            <label for="taskTime">🕐 Hora</label>
+                            <input 
+                                type="time" 
+                                id="taskTime"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <span class="stat-label">Tarefas Ativas</span>
+                <span class="stat-value" id="activeTasksCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total de Tarefas</span>
+                <span class="stat-value" id="totalTasksCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Próximas de Vencer</span>
+                <span class="stat-value" id="upcomingTasksCount">0</span>
+            </div>
+        </div>
+
+        <div class="tasks-section">
+            <div class="tasks-header">
+                <h2>Suas Tarefas</h2>
+            </div>
+            <div class="tabs-container">
+                <button class="tab-button active" data-tab="active" id="tabActive">
+                    📝 Tarefas Ativas
+                    <span class="tab-badge" id="tabActiveBadge">0</span>
+                </button>
+                <button class="tab-button" data-tab="completed" id="tabCompleted">
+                    ✅ Tarefas Concluídas
+                    <span class="tab-badge" id="tabCompletedBadge">0</span>
+                </button>
+            </div>
+            
+            <div class="tab-content active" id="tabContentActive">
+                <ul id="tasksListActive" class="tasks-list">
+                    <!-- Tarefas ativas serão inseridas aqui via JavaScript -->
+                </ul>
+                <div id="emptyStateActive" class="empty-state">
+                    <p>✨ Nenhuma tarefa ativa</p>
+                    <p class="empty-hint">Adicione uma tarefa acima para começar!</p>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="tabContentCompleted">
+                <ul id="tasksListCompleted" class="tasks-list">
+                    <!-- Tarefas concluídas serão inseridas aqui via JavaScript -->
+                </ul>
+                <div id="emptyStateCompleted" class="empty-state">
+                    <p>✅ Nenhuma tarefa concluída ainda</p>
+                    <p class="empty-hint">Complete suas tarefas para vê-las aqui!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Configuração -->
+    <script src="config.js"></script>
+    <!-- Script principal -->
+    <script src="script.js"></script>
+</body>
+</html>
+
